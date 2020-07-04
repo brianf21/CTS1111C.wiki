@@ -136,9 +136,9 @@ exit</code></p>
                             - git
                     state: present</pre>
 <p>Check the file for syntax errors using the following command:</p>
-<p><code>ansible-playbook --syntax-check lab2_script4.yml</code></p>
+<pre>ansible-playbook --syntax-check lab2_script4.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
-<p><code>ansible-playbook lab2_script4.yml</code></p>
+<pre>ansible-playbook lab2_script4.yml</pre>
 <h1>Playbook with multiple plays</h1>
 <p>Create the lab2_script5.yml playbook with code</p>
 <pre>---
@@ -165,9 +165,9 @@ exit</code></p>
         state: present
 ...</pre>
 <p>Check the file for syntax errors using the following command:</p>
-<p><code>ansible-playbook --syntax-check lab2_script5.yml</code></p>
+<pre>ansible-playbook --syntax-check lab2_script5.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
-<p><code>ansible-playbook lab2_script5.yml</code></p>
+<pre>ansible-playbook lab2_script5.yml</pre>
 <h1>Task:</h1>
 <p>Modify lab2_script2.yml and lab2_script5.yml scripts and add another task to the appropriate plays take allows http traffic through the firewall in the public zone after httpd is installed. This can done using the firewalld module. Research it on <a href="https://docs.ansible.com target=" _blank="">Ansible Docs</a>.</p>
 </body>
