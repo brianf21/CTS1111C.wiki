@@ -27,13 +27,36 @@ echo -e "127.0.0.1\trhs1.contoso.com rhs1" &gt;&gt; /etc/hosts
 echo -e "::1\t\trhs1.contoso.com rhs1" &gt;&gt; /etc/hosts
 reboot</pre>
 <p><em>RHS1 Will Reboot</em></p>
-<p><code>su -</code><br /><code>yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm</code><br /><code> yum -y install ansible krb5-devel python36-devel</code><br /><code> yum -y groupinstall "Development Tools"</code><br /><code> python3 -m pip install pywinrm[kerberos]</code><br /><code> useradd -G wheel devops</code><br /><code> echo Pa11word | passwd --stdin devops</code><br /><code> sed -ie 's/# %wheel/%wheel/g' /etc/sudoers</code><br /><code> yum -y install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation authselect-compat</code><br /><code> realm discover contoso.com</code><br /><code> realm join contoso.com -U Administrator</code><br /><code> realm list</code><br /><code> authselect select sssd</code><br /><code> authselect select sssd with-mkhomedir</code><br /><code>vi /etc/sssd/sssd.conf</code><br /><code> krb5_lifetime = 1h</code><br /><code> krb5_renewable_lifetime = 1d</code><br /><code> krb5_renew_interval = 60s</code><br /><code> systemctl restart sssd</code><br /><code> realm permit --all</code><br /><code> kinit administrator@CONTOSO.COM</code><br /><code> klist</code><br /><code> reboot</code></p>
+<pre>su -
+yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+yum -y install ansible krb5-devel python36-devel
+yum -y groupinstall "Development Tools"
+python3 -m pip install pywinrm[kerberos]
+useradd -G wheel devops
+echo Pa11word | passwd --stdin devops
+sed -ie 's/# %wheel/%wheel/g' /etc/sudoers
+yum -y install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation authselect-compat
+realm discover contoso.com
+realm join contoso.com -U Administrator
+realm list
+authselect select sssd
+authselect select sssd with-mkhomedir
+vi /etc/sssd/sssd.conf
+krb5_lifetime = 1h
+krb5_renewable_lifetime = 1d
+krb5_renew_interval = 60s
+systemctl restart sssd
+realm permit --all
+kinit administrator@CONTOSO.COM
+klist
+reboot</pre>
 <p><em>RHS1 will reboot</em></p>
 <h2>RHS2 setup</h2>
 <pre>su -
 nmcli con add con-name ens8 ip4 10.0.0.5/24 gw4 10.0.0.1 ifname ens8 type ethernet ipv4.dns 10.0.0.2 ipv4.method manual autoconnect yes
 hostnamectl set-hostname rhs2.contoso.com
-echo -e "127.0.0.1\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts</code><br /><code> echo -e "::1\t\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts
+echo -e "127.0.0.1\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts
+echo -e "::1\t\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts
 reboot</pre>
 <p><em>RHS2 will reboot</em></p>
 <pre>su -
