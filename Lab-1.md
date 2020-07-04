@@ -17,7 +17,9 @@ Install-ADDSForest -DomainName contoso.com -SafeModeAdministratorPassword $pwd -
 Register-DnsClient
 Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</pre>
 <h2>MS Setup</h2>
-<p><code> New-NetIPAddress -IPAddress 10.0.0.3 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 10.0.0.2 -InterfaceAlias Ethernet</code><br /><code> Add-Computer -DomainCredential (Get-Credential contoso\administrator) -DomainName contoso.com -NewName ms -Restart</code></p>
+<pre>New-NetIPAddress -IPAddress 10.0.0.3 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet
+Set-DnsClientServerAddress -ServerAddresses 10.0.0.2 -InterfaceAlias Ethernet
+Add-Computer -DomainCredential (Get-Credential contoso\administrator) -DomainName contoso.com -NewName ms -Restart</pre>
 <p><em>MS will now reboot</em></p>
 <pre>Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</pre>
 <h2>RHS1 Setup</h2>
