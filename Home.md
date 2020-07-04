@@ -99,7 +99,7 @@ ansible rhs2.contoso.com -m copy -a "src=/etc/hosts dest=/tmp/hosts"<br />
 ansible rhs2.contoso.com -m copy -a 'content="Managed by Ansible\n" dest=/etc/motd'<br />
 ansible rhs2.contoso.com -m replace -a 'regexp="Managed by Ansible\n" replace="" dest=/etc/motd'</code></p>
 <h2>Windows Ad Hoc Command Examples</h2>
-<p><code>ansible ms.contoso.com -m win_reboot<br />
+<code>ansible ms.contoso.com -m win_reboot<br />
 <code>ansible ms.contoso.com -m win_reboot -u administrator@contoso.com<br />
 <code>ansible dc.contoso.com -m win_domain_user -a "name=uone firstname=user surname=one password=Pa11word state=present"<br />
 <code>ansible windows -m win_ping<br />
@@ -107,6 +107,6 @@ ansible rhs2.contoso.com -m replace -a 'regexp="Managed by Ansible\n" replace=""
 <code>ansible ms.contoso.com -m win_shell -a "ipconfig /all"<br />
 <code>ansible ms.contoso.com -m win_shell -a "ipconfig /all" -o <br />
 <code>ansible ms.contoso.com -m win_feature -a "name=dhcp include_management_tools=yes state=present"</code>
-<code>ansible ms.contoso.com -m win_feature -a "name=dhcp include_management_tools=yes state=absent"</code></p>
+<code>ansible ms.contoso.com -m win_feature -a "name=dhcp include_management_tools=yes state=absent"</code>
 </body>
 </html>
