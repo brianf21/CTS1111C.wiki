@@ -92,7 +92,6 @@ exit</pre>
                     state: present
                     scope: global
                     category: security
-
           - name: Ensure Bob is present
             win_domain_user:
                     name: bsmith
@@ -122,12 +121,10 @@ exit</pre>
         name: notepadplusplus
         architecture: x86
         state: present
-
     - name: Install Chrome
       win_chocolatey:
         name: googlechrome
         state: present
-
     - name: Install All Software
       win_chocolatey:
         name:
