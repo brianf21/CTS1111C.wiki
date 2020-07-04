@@ -3,7 +3,7 @@
 </head>
 <body style="font-family: 'Lato', sans-serif;">
 <h1>Having Fun with Playbooks</h1>
-<a href="https://www.youtube.com/embed/OSSUW0efgSE>Lab 2 Video</a>
+<a href="https://www.youtube.com/embed/OSSUW0efgSE">Lab 2 Video</a>
 <p>Sign in as devops on rhs1 and change into your working directory</p>
 <pre>cd ansible_working</pre>
 <h1>Playbook with one task</h1>
@@ -86,26 +86,26 @@ exit</pre>
 - name: Create Domain User
   hosts: dc.contoso.com
   tasks:
-          - name: Ensure HR Groups is Present
-            win_domain_group:
-                    name: HR
-                    state: present
-                    scope: global
-                    category: security
-          - name: Ensure Bob is present
-            win_domain_user:
-                    name: bsmith
-                    upn: bsmith@contoso.com
-                    firstname: Bob
-                    surname: Smith
-                    password: Pa11word
-                    state: present
-                    groups:
-                            - HR
-                            - Domain Users
-                    attributes:
-                            proxyAddresses: SMTP:bsmith@contoso.com
-                    email: bob@contoso.com
+    - name: Ensure HR Groups is Present
+      win_domain_group:
+        name: HR
+        state: present
+        scope: global
+        category: security
+    - name: Ensure Bob is present
+      win_domain_user:
+        name: bsmith
+        upn: bsmith@contoso.com
+        firstname: Bob
+        surname: Smith
+        password: Pa11word
+        state: present
+        groups:
+          - HR
+          - Domain Users
+        attributes:
+          proxyAddresses: SMTP:bsmith@contoso.com
+        email: bob@contoso.com
 ...</pre>
 <p>Check the file for syntax errors using the following command:</p>
 <pre>ansible-playbook --syntax-check lab2_script3.yml</pre>
@@ -132,8 +132,7 @@ exit</pre>
           - procexp
           - git
         state: present
-...
-</pre>
+...</pre>
 <p>Check the file for syntax errors using the following command:</p>
 <pre>ansible-playbook --syntax-check lab2_script4.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
@@ -162,8 +161,7 @@ exit</pre>
         name: Web-Server
         include_management_tools: true
         state: present
-...
-</pre>
+...</pre>
 <p>Check the file for syntax errors using the following command:</p>
 <pre>ansible-playbook --syntax-check lab2_script5.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
