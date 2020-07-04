@@ -141,7 +141,7 @@ ansible_become: false&lt;
 ...</pre>
 <hr />
 <h1>Running Ad Hoc Commands</h1>
-<a href="https://www.youtube.com/embed/WIKETj6h290>Lab 1 Part 3 Video (Right Click to open in new tab)</a>
+<a href="https://www.youtube.com/embed/WIKETj6h290">Lab 1 Part 3 Video (Right Click to open in new tab)</a>
 <h2>Linux Ad Hoc Command Examples</h2>
 <pre>ansible rhs2.contoso.com -u root -k -a date
 ansible rhs2.contoso.com -m command -u root -k -a date
