@@ -96,7 +96,7 @@ yum check-update
 yum -y install code</pre>
 <hr />
 <h1>Inventory and Configuration Files</h1>
-<p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/fRbbN-w2oqA?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
+<a href="https://www.youtube.com/embed/fRbbN-w2oqA">Lab 1 Part 2 Video (Right Click to open in new tab)</a>
 <h2>Create an Inventory File</h2>
 <p>Sign in as devops on RHS1 and create two directories using the following command</p>
 <pre>mkdir -p ansible_working/group_vars</pre>
@@ -141,7 +141,7 @@ ansible_become: false&lt;
 ...</pre>
 <hr />
 <h1>Running Ad Hoc Commands</h1>
-<p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/WIKETj6h290?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
+<a href="https://www.youtube.com/embed/WIKETj6h290>Lab 1 Part 3 Video (Right Click to open in new tab)</a>
 <h2>Linux Ad Hoc Command Examples</h2>
 <pre>ansible rhs2.contoso.com -u root -k -a date
 ansible rhs2.contoso.com -m command -u root -k -a date
