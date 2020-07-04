@@ -3,9 +3,9 @@
 </head>
 <body style="font-family: 'Lato', sans-serif;">
 <h1>Having Fun with Playbooks</h1>
-<p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/OSSUW0efgSE?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
+<a href="https://www.youtube.com/embed/OSSUW0efgSE>Lab 2 Video</a>
 <p>Sign in as devops on rhs1 and change into your working directory</p>
-<p><code>cd ansible_working</code></p>
+<pre>cd ansible_working</pre>
 <h1>Playbook with one task</h1>
 <p>Create the lab2_script1.yml playbook with code</p>
 <pre>---
@@ -23,9 +23,9 @@
 ...
 </pre>
 <p>Check the file for syntax errors using the following command:</p>
-<p><code>ansible-playbook --syntax-check lab2_script1.yml</code></p>
+<pre>ansible-playbook --syntax-check lab2_script1.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
-<p><code>ansible-playbook lab2_script1.yml</code></p>
+<pre>ansible-playbook lab2_script1.yml</pre>
 <h1>Playbook with multiple tasks</h1>
 <p>Create the lab2_script2.yml playbook with code</p>
 <pre>---
@@ -47,7 +47,7 @@
         enabled: true
 ...</pre>
 <p>Create a folder called files with the follow command:</p>
-<p><code>mkdir files</code></p>
+<pre>mkdir files</pre>
 <p>Create a file called files/index.html with the following content. Please note that index.html is saved in the folder called files that we just created.</p>
 <pre>&lt;html&gt;
 	&lt;head&gt;
@@ -58,28 +58,28 @@
 	&lt;/body&gt;
 &lt;/html&gt;</pre>
 <p>Check the file for syntax errors using the following command:</p>
-<p><code>ansible-playbook --syntax-check lab2_script2.yml</code></p>
+<pre>ansible-playbook --syntax-check lab2_script2.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
-<p><code>ansible-playbook lab2_script2.yml</code></p>
+<pre>ansible-playbook lab2_script2.yml</pre>
 <p>We need to allow access to the web server through the firewall to test if it works. Do the following commands to connect to rhs2, open the firewall, disconnect, then query the web server.</p>
-<p><code>ssh rhs2.contoso.com<br />
-su -<br />
-firewall-cmd --list-all<br />
-firewall-cmd --zone public --add-service http --permanent<br />
-firewall-cmd --reload<br />
-firewall-cmd --list-all<br />
-exit<br />
-exit<br />
-curl http://rhs2.contoso.com</code></p>
+<pre>ssh rhs2.contoso.com
+su -
+firewall-cmd --list-all
+firewall-cmd --zone public --add-service http --permanent
+firewall-cmd --reload
+firewall-cmd --list-all
+exit
+exit
+curl http://rhs2.contoso.com</pre>
 <p>If it works, reset the firewall back to the original state</p>
-<p><code>ssh rhs2.contoso.com<br />
-su -<br />
-firewall-cmd --list-all<br />
-firewall-cmd --zone public --remove-service http --permanent<br />
-firewall-cmd --reload<br />
-firewall-cmd --list-all<br />
-exit<br />
-exit</code></p>
+<pre>ssh rhs2.contoso.com
+su -
+firewall-cmd --list-all
+firewall-cmd --zone public --remove-service http --permanent
+firewall-cmd --reload
+firewall-cmd --list-all
+exit
+exit</pre>
 <h1>Playbooks with multiple tasks for Windows machine</h1>
 <p>Create the lab2_script3.yml playbook with code</p>
 <pre>---
@@ -109,9 +109,9 @@ exit</code></p>
                     email: bob@contoso.com
 ...</pre>
 <p>Check the file for syntax errors using the following command:</p>
-<p><code>ansible-playbook --syntax-check lab2_script3.yml</code></p>
+<pre>ansible-playbook --syntax-check lab2_script3.yml</pre>
 <p>If you don't have any issues, execute the YAML script with the following command:</p>
-<p><code>ansible-playbook lab2_script3.yml</code></p>
+<pre>ansible-playbook lab2_script3.yml</pre>
 <p>Create the lab2_script4.yml playbook with code</p>
 <pre>---
 - name: Install Software
