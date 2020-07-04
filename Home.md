@@ -11,7 +11,9 @@ h2 { color: DarkSlateGray; }
 <h1>Lab Setup</h1>
 <p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/A68dWsu9JCc?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
 <h2>DC Setup</h2>
-<pre>New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet</code><br /><code> Rename-Computer -NewName dc -Restart</pre>
+<pre>New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet
+Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet
+Rename-Computer -NewName dc -Restart</pre>
 <p><em>The DC will now reboot</em></p>
 <pre>Install-WindowsFeature -Name ad-domain-services -IncludeManagementTools -Restart
 $pwd = ConvertTo-SecureString Pa11word -AsPlainText -Force
@@ -23,9 +25,13 @@ Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/exampl
 <h2>MS Setup</h2>
 <p><code> New-NetIPAddress -IPAddress 10.0.0.3 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 10.0.0.2 -InterfaceAlias Ethernet</code><br /><code> Add-Computer -DomainCredential (Get-Credential contoso\administrator) -DomainName contoso.com -NewName ms -Restart</code></p>
 <p><em>MS will now reboot</em></p>
-<p><code> Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</code></p>
+<pre>Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</pre>
 <h2>RHS1 Setup</h2>
-<p><code>su -</code><br /><code>nmcli con add con-name ens5 ip4 10.0.0.4/24 gw4 10.0.0.1 ifname ens5 type ethernet ipv4.dns 10.0.0.2 ipv4.method manual autoconnect yes</code><br /><code> hostnamectl set-hostname rhs1.contoso.com</code><br /><code> echo -e "127.0.0.1\trhs1.contoso.com rhs1" &gt;&gt; /etc/hosts</code><br /><code> echo -e "::1\t\trhs1.contoso.com rhs1" &gt;&gt; /etc/hosts</code><br /><code> reboot</code></p>
+<pre>nmcli con add con-name ens5 ip4 10.0.0.4/24 gw4 10.0.0.1 ifname ens5 type ethernet ipv4.dns 10.0.0.2 ipv4.method manual autoconnect yes
+hostnamectl set-hostname rhs1.contoso.com
+echo -e "127.0.0.1\trhs1.contoso.com rhs1" &gt;&gt; /etc/hosts
+echo -e "::1\t\trhs1.contoso.com rhs1" &gt;&gt; /etc/hosts
+reboot</pre>
 <p><em>RHS1 Will Reboot</em></p>
 <p><code>su -</code><br /><code>yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm</code><br /><code> yum -y install ansible krb5-devel python36-devel</code><br /><code> yum -y groupinstall "Development Tools"</code><br /><code> python3 -m pip install pywinrm[kerberos]</code><br /><code> useradd -G wheel devops</code><br /><code> echo Pa11word | passwd --stdin devops</code><br /><code> sed -ie 's/# %wheel/%wheel/g' /etc/sudoers</code><br /><code> yum -y install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation authselect-compat</code><br /><code> realm discover contoso.com</code><br /><code> realm join contoso.com -U Administrator</code><br /><code> realm list</code><br /><code> authselect select sssd</code><br /><code> authselect select sssd with-mkhomedir</code><br /><code>vi /etc/sssd/sssd.conf</code><br /><code> krb5_lifetime = 1h</code><br /><code> krb5_renewable_lifetime = 1d</code><br /><code> krb5_renew_interval = 60s</code><br /><code> systemctl restart sssd</code><br /><code> realm permit --all</code><br /><code> kinit administrator@CONTOSO.COM</code><br /><code> klist</code><br /><code> reboot</code></p>
 <p><em>RHS1 will reboot</em></p>
