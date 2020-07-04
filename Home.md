@@ -11,9 +11,9 @@ h2 { color: DarkSlateGray; }
 <h1>Lab Setup</h1>
 <p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/A68dWsu9JCc?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
 <h2>DC Setup</h2>
-<p><code> New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet</code><br /><code> Rename-Computer -NewName dc -Restart</code></p>
+<p><code>New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet</code><br /><code> Rename-Computer -NewName dc -Restart</code></p>
 <p><em>The DC will now reboot</em></p>
-<p><code> Install-WindowsFeature -Name ad-domain-services -IncludeManagementTools -Restart</code><br /><code> $pwd = ConvertTo-SecureString Pa11word -AsPlainText -Force</code><br /><code> Install-ADDSForest -DomainName contoso.com -SafeModeAdministratorPassword $pwd -Force</code><br /><code></code></p>
+<p><code>Install-WindowsFeature -Name ad-domain-services -IncludeManagementTools -Restart</code><br /><code> $pwd = ConvertTo-SecureString Pa11word -AsPlainText -Force</code><br /><code> Install-ADDSForest -DomainName contoso.com -SafeModeAdministratorPassword $pwd -Force</code><br /><code></code></p>
 <p><em>The DC will reboot again</em></p>
 <p><code>Add-DnsServerPrimaryZone -NetworkId 10.0.0/24 -ReplicationScope Domain</code><br /><code> Register-DnsClient</code><br /><code> Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</code></p>
 <h2>MS Setup</h2>
@@ -84,20 +84,20 @@ ansible_become: false&lt;
 <h1>Running Ad Hoc Commands</h1>
 <p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/WIKETj6h290?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
 <h2>Linux Ad Hoc Command Examples</h2>
-<p><code>ansible rhs2.contoso.com -u root -k -a date<br />
-ansible rhs2.contoso.com -m command -u root -k -a date<br />
-ansible rhs2.contoso.com -m shell -a "cat /var/log/messages | wc -l"<br />
-ansible rhs2.contoso.com -m command -a "hostname" -o<br />
-ansible rhs2.contoso.com -m raw -a "cat /var/log/messages | wc -l"<br />
-ansible rhs2.contoso.com -m user -a "name=uone comment='User One'"<br />
-ansible rhs2.contoso.com -m user -a "name=uone comment='User One' state=present"<br />
-ansible rhs2.contoso.com -m user -a "name=uone state=absent"<br />
-ansible rhs2.contoso.com -m yum -a "name=nmap state=latest"<br />
-ansible rhs2.contoso.com -m yum -a "name=nmap state=absent"<br />
-ansible localhost -m command -a 'id'<br />
-ansible rhs2.contoso.com -m copy -a "src=/etc/hosts dest=/tmp/hosts"<br />
-ansible rhs2.contoso.com -m copy -a 'content="Managed by Ansible\n" dest=/etc/motd'<br />
-ansible rhs2.contoso.com -m replace -a 'regexp="Managed by Ansible\n" replace="" dest=/etc/motd'</code></p>
+<pre>ansible rhs2.contoso.com -u root -k -a date
+ansible rhs2.contoso.com -m command -u root -k -a date
+ansible rhs2.contoso.com -m shell -a "cat /var/log/messages | wc -l"
+ansible rhs2.contoso.com -m command -a "hostname" -o
+ansible rhs2.contoso.com -m raw -a "cat /var/log/messages | wc -l"
+ansible rhs2.contoso.com -m user -a "name=uone comment='User One'"
+ansible rhs2.contoso.com -m user -a "name=uone comment='User One' state=present"
+ansible rhs2.contoso.com -m user -a "name=uone state=absent"
+ansible rhs2.contoso.com -m yum -a "name=nmap state=latest"
+ansible rhs2.contoso.com -m yum -a "name=nmap state=absent"
+ansible localhost -m command -a 'id'
+ansible rhs2.contoso.com -m copy -a "src=/etc/hosts dest=/tmp/hosts"
+ansible rhs2.contoso.com -m copy -a 'content="Managed by Ansible\n" dest=/etc/motd'
+ansible rhs2.contoso.com -m replace -a 'regexp="Managed by Ansible\n" replace="" dest=/etc/motd'</pre>
 <h2>Windows Ad Hoc Command Examples</h2>
 <pre>ansible ms.contoso.com -m win_reboot
 ansible ms.contoso.com -m win_reboot -u administrator@contoso.com
