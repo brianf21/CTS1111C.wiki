@@ -134,8 +134,7 @@ exit</pre>
                             - putty.install
                             - procexp
                             - git
-                    state: present
-...
+                    state: present...
 </pre>
 <p>Check the file for syntax errors using the following command:</p>
 <pre>ansible-playbook --syntax-check lab2_script4.yml</pre>
