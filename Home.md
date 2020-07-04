@@ -30,7 +30,11 @@ reboot</pre>
 <p><code>su -</code><br /><code>yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm</code><br /><code> yum -y install ansible krb5-devel python36-devel</code><br /><code> yum -y groupinstall "Development Tools"</code><br /><code> python3 -m pip install pywinrm[kerberos]</code><br /><code> useradd -G wheel devops</code><br /><code> echo Pa11word | passwd --stdin devops</code><br /><code> sed -ie 's/# %wheel/%wheel/g' /etc/sudoers</code><br /><code> yum -y install realmd sssd oddjob oddjob-mkhomedir adcli samba-common samba-common-tools krb5-workstation authselect-compat</code><br /><code> realm discover contoso.com</code><br /><code> realm join contoso.com -U Administrator</code><br /><code> realm list</code><br /><code> authselect select sssd</code><br /><code> authselect select sssd with-mkhomedir</code><br /><code>vi /etc/sssd/sssd.conf</code><br /><code> krb5_lifetime = 1h</code><br /><code> krb5_renewable_lifetime = 1d</code><br /><code> krb5_renew_interval = 60s</code><br /><code> systemctl restart sssd</code><br /><code> realm permit --all</code><br /><code> kinit administrator@CONTOSO.COM</code><br /><code> klist</code><br /><code> reboot</code></p>
 <p><em>RHS1 will reboot</em></p>
 <h2>RHS2 setup</h2>
-<p><code>su -</code><br /><code> nmcli con add con-name ens8 ip4 10.0.0.5/24 gw4 10.0.0.1 ifname ens8 type ethernet ipv4.dns 10.0.0.2 ipv4.method manual autoconnect yes</code><br /><code> hostnamectl set-hostname rhs2.contoso.com</code><br /><code> echo -e "127.0.0.1\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts</code><br /><code> echo -e "::1\t\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts</code><br /><code> reboot</code></p>
+<pre>su -
+nmcli con add con-name ens8 ip4 10.0.0.5/24 gw4 10.0.0.1 ifname ens8 type ethernet ipv4.dns 10.0.0.2 ipv4.method manual autoconnect yes
+hostnamectl set-hostname rhs2.contoso.com
+echo -e "127.0.0.1\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts</code><br /><code> echo -e "::1\t\trhs2.contoso.com rhs2" &gt;&gt; /etc/hosts
+reboot</pre>
 <p><em>RHS2 will reboot</em></p>
 <pre>su -
 yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
@@ -56,9 +60,15 @@ reboot</pre>
 <p><em>RHS2 will reboot</em></p>
 <h2>Setting Up SSH Keys</h2>
 <p><em>On RHS1, sign in as devops</em></p>
-<p><code>ssh-keygen</code><br /><code>ssh-copy-id devops@rhs1.contoso.com</code><br /><code>ssh-copy-id devops@rhs2.contoso.com</code></p>
+<pre>ssh-keygen
+ssh-copy-id devops@rhs1.contoso.com
+ssh-copy-id devops@rhs2.contoso.com</pre>
 <h2>Installing Visual Studio Code on RHS1</h2>
-<p><code>su -</code><br /><code>rpm --import https://packages.microsoft.com/keys/microsoft.asc</code><br /><code>sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" &gt; /etc/yum.repos.d/vscode.repo'</code><br /><code>yum check-update</code><br /><code>yum -y install code</code></p>
+<pre>su -
+rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" &gt; /etc/yum.repos.d/vscode.repo'
+yum check-update
+yum -y install code</pre>
 <hr />
 <h1>Inventory and Configuration Files</h1>
 <p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/fRbbN-w2oqA?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
