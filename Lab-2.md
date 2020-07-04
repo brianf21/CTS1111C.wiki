@@ -3,7 +3,7 @@
 </head>
 <body style="font-family: 'Lato', sans-serif;">
 <h1>Having Fun with Playbooks</h1>
-<a href="https://www.youtube.com/embed/OSSUW0efgSE">Lab 2 Video (Right click to open in new window</a>
+<p><a href="https://www.youtube.com/embed/OSSUW0efgSE">Lab 2 Video (Right click to open in new window</a></p>
 <p>Sign in as devops on rhs1 and change into your working directory</p>
 <pre>cd ansible_working</pre>
 <h1>Playbook with one task</h1>
