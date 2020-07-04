@@ -11,11 +11,15 @@ h2 { color: DarkSlateGray; }
 <h1>Lab Setup</h1>
 <p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/A68dWsu9JCc?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
 <h2>DC Setup</h2>
-<p><code>New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet</code><br /><code> Rename-Computer -NewName dc -Restart</code></p>
+<pre>New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet</code><br /><code> Rename-Computer -NewName dc -Restart</pre>
 <p><em>The DC will now reboot</em></p>
-<p><code>Install-WindowsFeature -Name ad-domain-services -IncludeManagementTools -Restart</code><br /><code> $pwd = ConvertTo-SecureString Pa11word -AsPlainText -Force</code><br /><code> Install-ADDSForest -DomainName contoso.com -SafeModeAdministratorPassword $pwd -Force</code><br /><code></code></p>
+<pre>Install-WindowsFeature -Name ad-domain-services -IncludeManagementTools -Restart
+$pwd = ConvertTo-SecureString Pa11word -AsPlainText -Force
+Install-ADDSForest -DomainName contoso.com -SafeModeAdministratorPassword $pwd -Force</pre>
 <p><em>The DC will reboot again</em></p>
-<p><code>Add-DnsServerPrimaryZone -NetworkId 10.0.0/24 -ReplicationScope Domain</code><br /><code> Register-DnsClient</code><br /><code> Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</code></p>
+<pre>Add-DnsServerPrimaryZone -NetworkId 10.0.0/24 -ReplicationScope Domain
+Register-DnsClient
+Invoke-RestMethod https://raw.githubusercontent.com/ansible/ansible/devel/examples/scripts/ConfigureRemotingForAnsible.ps1 | Invoke-Expression</pre>
 <h2>MS Setup</h2>
 <p><code> New-NetIPAddress -IPAddress 10.0.0.3 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet</code><br /><code> Set-DnsClientServerAddress -ServerAddresses 10.0.0.2 -InterfaceAlias Ethernet</code><br /><code> Add-Computer -DomainCredential (Get-Credential contoso\administrator) -DomainName contoso.com -NewName ms -Restart</code></p>
 <p><em>MS will now reboot</em></p>
