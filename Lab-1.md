@@ -3,7 +3,7 @@
 </head>
 <body style="font-family: 'Lato', sans-serif;">
 <h1>Lab Setup</h1>
-<p align="center"><iframe width="1024" height="576" src="https://www.youtube.com/embed/A68dWsu9JCc?wmode=opaque" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></p>
+<a href="https://www.youtube.com/embed/A68dWsu9JCc" target="_blank">Lab 1 Part 1</a>
 <h2>DC Setup</h2>
 <pre>New-NetIPAddress -IPAddress 10.0.0.2 -PrefixLength 24 -DefaultGateway 10.0.0.1 -InterfaceAlias Ethernet
 Set-DnsClientServerAddress -ServerAddresses 8.8.8.8,8.8.4.4 -InterfaceAlias Ethernet
