@@ -117,24 +117,25 @@ exit</pre>
 - name: Install Software
   hosts: ms.contoso.com
   tasks:
-          - name: Install NotePadPlusPlus
-            win_chocolatey:
-                    name: notepadplusplus
-                    architecture: x86
-                    state: present
+    - name: Install NotePadPlusPlus
+      win_chocolatey:
+        name: notepadplusplus
+        architecture: x86
+        state: present
 
-          - name: Install Chrome
-            win_chocolatey:
-                    name: googlechrome
-                    state: present
+    - name: Install Chrome
+      win_chocolatey:
+        name: googlechrome
+        state: present
 
-          - name: Install All Software
-            win_chocolatey:
-                    name:
-                            - putty.install
-                            - procexp
-                            - git
-                    state: present
+    - name: Install All Software
+      win_chocolatey:
+        name:
+          - putty.install
+          - procexp
+          - git
+          state: present
+...
 </pre>
 <p>Check the file for syntax errors using the following command:</p>
 <pre>ansible-playbook --syntax-check lab2_script4.yml</pre>
